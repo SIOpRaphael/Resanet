@@ -1,0 +1,118 @@
+{% include "vueEntete.html" %}
+{% include "vueEnteteGestionnaire.html" %}
+
+			<form role="form" action="/gestionnaire/reservation/date" method="POST">
+				<div class="form-group">
+					<label for="date">Reservation pour une Date :</label>
+					<input type="text" class="form-control" name="date" id="date" placeholder="Saisir la date à consulter"/>
+                    <button type="submit" class="btn btn-light">Consulter</button>
+				</div>
+			</form>
+
+<div class="container-fluid">
+    
+	<div >
+        
+
+        <table class="table">
+
+            <thead>
+                <tr>
+                    <th scope="col">Matricule</th>
+                    <th scope="col">Solde</th>
+                    <th scope="col">Etat de la carte</th>
+                    <th scope="col">Nom</th>
+                    <th scope="col">Prenom</th>
+                    <th scope="col">Secteur</th>
+                </tr>
+            </thead>
+            
+            <tbody>
+                {% if alertReinitialiserMdp %}
+                    <div class="alert">
+                        mot de passe réinitialisé
+                        <a href="/gestionnaire/carte/endAlertReinitialiserMdp/">    
+                            <button>
+                                fermer
+                            </button>
+                        </a>
+                    </div>
+                {% endif %}
+
+                {% for i in listePersonnelsAvecCarte %}
+
+                    <tr>
+
+                        {% for cle, valeur in i.items()%} 
+
+                            {% if cle != "numeroCarte"%}
+                                <td>{{ valeur }}</td> 
+                            {% endif %}
+                    
+                        {% endfor %}
+
+                        
+
+                        {% if i [ 'activee' ] == 1 %}
+                            
+                            <td>
+                                <a href="/gestionnaire/carte/bloquer/{{ i ['numeroCarte'] }}">
+                                    <button class="btn btn-light">
+                                            Bloquer
+                                    </button>
+                                </a>
+                            </td>
+                        {% else %}
+                            <td>
+                                <a href="/gestionnaire/carte/activer/{{ i ['numeroCarte'] }}">
+                                    <button class="btn btn-light">
+                                            Activer
+                                    </button>
+                                </a>
+                            </td>
+                        {% endif %}
+                        
+                        {% if i [ 'activee' ] == 1   %}
+                            <td>
+                                <a href="/gestionnaire/crediterCarte/redirectCrediter/{{ i ['numeroCarte'] }}">
+                                    <button class="btn btn-light">
+                                            Crediter
+
+                                    </button>
+                                </a>
+                            </td>
+                            <td>
+                                <a href="/gestionnaire/carte/reinitialiserMdp/{{ i ['numeroCarte'] }}">
+                                    <button class="btn btn-light">
+                                            Init. MDP
+                                    </button>
+                                </a>
+                            </td>
+                        {% else %}
+                            <td>
+
+                            </td>
+                            <td>
+                                
+                            </td>
+                        {% endif %}
+                            <td>
+                                <a href="/gestionnaire/personnelAvecCarte/historique/{{ i ['numeroCarte'] }}">
+                                    <button class="btn btn-light">
+                                            Historique
+                                    </button>
+                                </a>
+                            </td>
+
+                            
+                    </tr>
+
+                {% endfor %}
+   
+  
+        </table>
+    </div>
+</div>
+
+
+{% include "vuePied.html" %} 

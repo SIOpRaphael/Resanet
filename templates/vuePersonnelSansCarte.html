@@ -1,0 +1,46 @@
+{% include "vueEntete.html" %}
+{% include "vueEnteteGestionnaire.html" %}
+
+<div class="container-fluid">
+	<div >
+        <table class="table">
+
+            <thead>
+                <tr>
+                    <th scope="col">Matricule</th>
+                    <th scope="col">Nom</th>
+                    <th scope="col">Prenom</th>
+                    <th scope="col">Nom de service</th>
+                </tr>
+            </thead>
+            
+            <tbody>
+
+                {% for i in listePersonnelsSansCarte %}
+
+                    <tr>
+
+                        {% for cle, valeur in i.items() %} 
+
+                            <td>{{ valeur }}</td> 
+                    
+                        {% endfor %}
+
+                        <td>
+                                <a href="/gestionnaire/personnelSansCarte/creerCarte/{{ i[ 'matricule' ] }}">
+                                    <button class="btn btn-light">
+                                            Creer carte
+                                    </button>
+                                </a>
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+   
+  
+        </table>
+    </div>
+</div>
+
+{% include "vuePied.html" %} 

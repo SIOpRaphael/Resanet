@@ -1,0 +1,21 @@
+{% include "vueEntete.html" %}
+{% include "vueEnteteGestionnaire.html" %}
+
+
+<div class="row">
+		<div class="col-md-4"></div>
+		<div class="col-md-4">
+			<form role="form" action="/gestionnaire/crediterCarte/appliquer/{{matricule}}" method="POST">
+				<div class="form-group">
+					<label for="montant">montant à crediter</label>
+					<input type="text" class="form-control" name="montant" id="montant" placeholder="Saisir le montant à crediter"/>
+				</div>
+				<button type="submit" class="btn btn-primary">Crediter</button>
+			</form>
+
+		<div class="col-md-4"></div>
+	</div>
+
+
+
+{% include "vuePied.html" %} 

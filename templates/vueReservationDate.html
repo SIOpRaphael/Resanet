@@ -1,0 +1,47 @@
+{% include "vueEntete.html" %}
+{% include "vueEnteteGestionnaire.html" %}
+
+<div class="container-fluid">
+
+    <table class="table">
+
+        Liste des Reservation pour le {{date}}
+
+            <thead>
+                <tr>
+                    <th scope="col">numeroCarte</th>
+                    <th scope="col">nom</th>
+                    <th scope="col">prenom</th>
+                    <th scope="col">service</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for i in dateResa %}
+
+                    <tr>
+
+                        {% for cle, valeur in i.items()%} 
+
+                            
+                            <td>{{ valeur }}</td> 
+                            
+                    
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+
+            </tbody>
+    </table>
+
+    <a href="/gestionnaire/personnelsAvecCarte/lister">
+            <button class="btn btn-light">
+                Retour
+            </button>
+        </a>
+
+</div>
+
+{% include "vuePied.html" %} 
+
+

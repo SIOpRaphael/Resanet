@@ -1,0 +1,36 @@
+{% include "vueEntete.html" %}
+{% include "vueEnteteUsager.html" %}
+
+<div class="container-fluid">
+	<div >
+        <table class="table">
+            
+            <thead>
+                <tr>
+                    <th scope="col">Historique des réservations</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for date in historique %}
+                    <tr>
+                        <td>{{ date }}</td> 
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <a href="/gestionnaire/personnelsAvecCarte/lister">
+            <button class="btn btn-light">
+                Retour
+            </button>
+        </a>
+
+    </div>
+</div>
+
+{% include "vuePied.html" %} 
